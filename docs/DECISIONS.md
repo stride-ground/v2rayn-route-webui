@@ -111,3 +111,13 @@
 - 替代方案：更低版本（3.8/3.9）扩大兼容面——无明确需求，且 3.10 的结构模式匹配等特性有利于实现；更高最低版本无理由排除旧环境。
 - 影响：DEVELOPMENT/TEST_PLAN 中版本矩阵以此为准；author-drift-guard hook 的 Python>=3.8 要求自动满足。
 - 关联：[DEVELOPMENT](DEVELOPMENT.md)、[TEST_PLAN](TEST_PLAN.md)
+
+### D-0012：状态归出文档——批准事件唯一权威为 DECISIONS，执行状态以 PR/git/GitHub 为载体
+
+- 状态：approved
+- 日期：2026-12-24
+- 批准证据：用户当次明确指出"PROJECT_STATUS 与 STAGE_GATES 阶段状态这是明确不对的。状态变更应该在 issue 或者 pr 中体现，不应该文档中体现。文档中永远会比实际落后一个版本，这会造成无限循环的自指"，并指出上游 v2 改造已完成此类治理。
+- 决策：阶段状态与批准状态不写入任何仓库文档；批准事件（含阶段门批准）唯一权威为 DECISIONS append-only 记录；评审过程与执行状态以 PR 为载体；阶段进度由 DECISIONS 批准事件与 PR merged 状态现场推导；PROJECT_STATUS 重构为登记处模型（状态使用规则/人工控制基线/外部事实索引/验证证据入口/未决问题/事故记录）；STAGE_GATES 去除状态列；UI 索引文档去除状态自陈述。整改范围与细节见 CR-0001。
+- 替代方案：保留快照模型加限定语——不解决自指循环与双权威；等上游模板终态再整改——污染在仓内持续生效且随每次阶段推进加重。
+- 影响：agent 不再向仓库文档写"当前状态"；会话开始读 PROJECT_STATUS 获得的是查询规则而非状态本身；本决策不改变 D-0001 至 D-0011 已记录的历史事实。
+- 关联：[CR-0001](changes/CR-0001.md)、[PROJECT_STATUS](PROJECT_STATUS.md)、[STAGE_GATES](STAGE_GATES.md)、[INFORMATION_AUTHORITY](INFORMATION_AUTHORITY.md)
