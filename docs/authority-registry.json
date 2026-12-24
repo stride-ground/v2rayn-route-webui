@@ -1,0 +1,141 @@
+{
+  "version": 1,
+  "project": "v2rayn-route-webui",
+  "facts": [
+    {
+      "id": "project-status",
+      "description": "阶段、批准快照、未决事项、事故记录和外部事实索引",
+      "authority": "docs/PROJECT_STATUS.md",
+      "forbiddenElsewhere": [
+        "当前阶段：",
+        "最近明确批准：",
+        "## 验证快照"
+      ],
+      "allowedIn": [
+        "docs/PROJECT_STATUS.md",
+        "docs/DECISIONS.md"
+      ]
+    },
+    {
+      "id": "product-scope",
+      "description": "产品目标、用户、范围、非目标和验收标准",
+      "authority": "docs/PRD.md",
+      "forbiddenElsewhere": [
+        "## 非目标（v1 不做）"
+      ],
+      "allowedIn": [
+        "docs/PRD.md",
+        "plan.md"
+      ]
+    },
+    {
+      "id": "architecture",
+      "description": "模块边界、数据流、备份恢复、API 和 SQLite 写入纪律",
+      "authority": "docs/ARCHITECTURE.md",
+      "forbiddenElsewhere": [
+        "### 5.5 写入事务与验证"
+      ],
+      "allowedIn": [
+        "docs/ARCHITECTURE.md",
+        "plan.md"
+      ]
+    },
+    {
+      "id": "decisions",
+      "description": "决策、批准证据、替代方案和回滚约束",
+      "authority": "docs/DECISIONS.md",
+      "forbiddenElsewhere": [
+        "批准证据："
+      ],
+      "allowedIn": [
+        "docs/DECISIONS.md"
+      ]
+    },
+    {
+      "id": "git-governance",
+      "description": "作者身份、AI 署名、push/merge 权限和远端传输",
+      "authority": "docs/GIT_GOVERNANCE.md",
+      "forbiddenElsewhere": [
+        "当前约定：`push 前必须剥离署名`"
+      ],
+      "allowedIn": [
+        "docs/GIT_GOVERNANCE.md",
+        "AGENTS.md"
+      ]
+    },
+    {
+      "id": "commit-policy",
+      "description": "commit message 结构、语言、正文与验证要求",
+      "authority": "docs/COMMIT_MESSAGES.md",
+      "forbiddenElsewhere": [
+        "验证：必填"
+      ],
+      "allowedIn": [
+        "docs/COMMIT_MESSAGES.md",
+        "AGENTS.md",
+        "docs/DEVELOPMENT.md"
+      ]
+    },
+    {
+      "id": "security-policy",
+      "description": "凭据边界、敏感数据处理、威胁模型和泄漏响应",
+      "authority": "docs/THREAT_MODEL.md",
+      "forbiddenElsewhere": [
+        "## 威胁矩阵"
+      ],
+      "allowedIn": [
+        "docs/THREAT_MODEL.md",
+        "SECURITY.md",
+        "AGENTS.md"
+      ]
+    },
+    {
+      "id": "versioning",
+      "description": "版本号、tag、release 流程和授权边界",
+      "authority": "docs/VERSIONING.md",
+      "forbiddenElsewhere": [
+        "release tag 使用"
+      ],
+      "allowedIn": [
+        "docs/VERSIONING.md",
+        "VERSION",
+        "CHANGELOG.md"
+      ]
+    },
+    {
+      "id": "ui-review-gates",
+      "description": "UI 审核门、裁剪理由、进入条件和产物归属",
+      "authority": "docs/STAGE_GATES.md",
+      "forbiddenElsewhere": [
+        "## 阶段表"
+      ],
+      "allowedIn": [
+        "docs/STAGE_GATES.md",
+        "docs/PROJECT_STATUS.md",
+        "docs/DECISIONS.md"
+      ]
+    },
+    {
+      "id": "governance-coverage",
+      "description": "companion contract predicates、逐项覆盖状态和缺口",
+      "authority": "docs/GOVERNANCE_COVERAGE.json",
+      "forbiddenElsewhere": [
+        "## Contract Items"
+      ],
+      "allowedIn": [
+        "docs/GOVERNANCE_COVERAGE.json",
+        "docs/GOVERNANCE_COVERAGE.md"
+      ]
+    }
+  ],
+  "scan": {
+    "include": [
+      "*.md",
+      "docs/**/*.md"
+    ],
+    "exclude": [
+      "docs/changes/**",
+      "tmp_governance/**"
+    ]
+  }
+}

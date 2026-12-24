@@ -1,0 +1,313 @@
+{
+  "artifact_type": "agents-md-authoring.governance-coverage",
+  "companion": {
+    "contract_sha256": "b4cacb2b8fc1a61f7155fa787f77b1211e7e15eb55275908731b300e3b801930",
+    "contract_version": "1.6.0",
+    "name": "agents-md-authoring",
+    "status": "available"
+  },
+  "completion": {
+    "blocking_reasons": [
+      "core.docs-skeleton：文档骨架已建立，但用户尚未完成发现/需求/架构人工审核",
+      "release.versioning：D-0006 仍为 proposed，版本与 release 控制基线未获用户批准",
+      "ui.review-materials：低保真、高保真、Demo 和 CR 产物尚未到对应阶段，不能声称覆盖完成"
+    ],
+    "status": "incomplete"
+  },
+  "generated_at": "2026-12-24T02:03:40Z",
+  "items": [
+    {
+      "applicability": "applicable",
+      "id": "core.docs-skeleton",
+      "status": "missing",
+      "evidence": [
+        {
+          "type": "target_path",
+          "value": "AGENTS.md"
+        },
+        {
+          "type": "target_path",
+          "value": "README.md"
+        },
+        {
+          "type": "decision",
+          "value": "D-0005：初始化文档骨架与 AGENTS 约束区"
+        }
+      ],
+      "notes": "文档骨架文件已建立，但用户尚未完成发现/需求/架构人工审核；因此不声称该治理项完成"
+    },
+    {
+      "applicability": "applicable",
+      "id": "git.commit-governance",
+      "status": "covered",
+      "evidence": [
+        {
+          "type": "target_path",
+          "value": "docs/GIT_GOVERNANCE.md"
+        },
+        {
+          "type": "target_path",
+          "value": "docs/COMMIT_MESSAGES.md"
+        },
+        {
+          "type": "decision",
+          "value": "D-0003：本地作者身份与 AI 署名政策"
+        },
+        {
+          "type": "decision",
+          "value": "D-0004：常规开发采用短分支 + PR，禁止直接 push main"
+        }
+      ]
+    },
+    {
+      "applicability": "applicable",
+      "id": "info.single-authority",
+      "status": "covered",
+      "evidence": [
+        {
+          "type": "target_path",
+          "value": "docs/INFORMATION_AUTHORITY.md"
+        },
+        {
+          "type": "target_path",
+          "value": "docs/authority-registry.json"
+        }
+      ]
+    },
+    {
+      "applicability": "applicable",
+      "id": "agents.constraint-mutation-guard",
+      "status": "covered",
+      "evidence": [
+        {
+          "type": "decision",
+          "value": "D-0005：初始约束区创建授权与未来 mutation 授权标准"
+        },
+        {
+          "type": "target_path",
+          "value": "scripts/check_agents_mutation.py"
+        }
+      ],
+      "notes": "scripts/check_agents_mutation.py 是仓库内 tripwire，不是授权真实性的外部证明"
+    },
+    {
+      "applicability": "not_applicable",
+      "id": "agents.domain-rules",
+      "not_applicable_reason": "applies_when 按当前 predicates 求值为 false；若项目事实变化必须重新评估",
+      "status": "not_applicable"
+    },
+    {
+      "applicability": "not_applicable",
+      "id": "ci.quality-policy",
+      "not_applicable_reason": "applies_when 按当前 predicates 求值为 false；若项目事实变化必须重新评估",
+      "status": "not_applicable"
+    },
+    {
+      "applicability": "applicable",
+      "id": "release.versioning",
+      "status": "missing",
+      "evidence": [
+        {
+          "type": "target_path",
+          "value": "VERSION"
+        },
+        {
+          "type": "target_path",
+          "value": "docs/VERSIONING.md"
+        },
+        {
+          "type": "target_path",
+          "value": "CHANGELOG.md"
+        },
+        {
+          "type": "decision",
+          "value": "D-0006：版本与 release 控制基线（proposed）"
+        }
+      ],
+      "notes": "文件和 proposed 决策已建立，但用户尚未批准版本与 release 控制基线"
+    },
+    {
+      "applicability": "not_applicable",
+      "id": "runtime.install-source",
+      "not_applicable_reason": "applies_when 按当前 predicates 求值为 false；若项目事实变化必须重新评估",
+      "status": "not_applicable"
+    },
+    {
+      "applicability": "not_applicable",
+      "id": "skill.repo-layout",
+      "not_applicable_reason": "applies_when 按当前 predicates 求值为 false；若项目事实变化必须重新评估",
+      "status": "not_applicable"
+    },
+    {
+      "applicability": "not_applicable",
+      "id": "branch.parallel-governance",
+      "not_applicable_reason": "applies_when 按当前 predicates 求值为 false；若项目事实变化必须重新评估",
+      "status": "not_applicable"
+    },
+    {
+      "applicability": "applicable",
+      "id": "license.distribution",
+      "status": "covered",
+      "evidence": [
+        {
+          "type": "target_path",
+          "value": "LICENSE"
+        },
+        {
+          "type": "decision",
+          "value": "D-0002：许可证采用 MITNC-1.0，版权持有人为 stride-ground"
+        },
+        {
+          "type": "human_review",
+          "value": "README 与 LICENSE 均声明 MITNC-1.0；无 package metadata"
+        }
+      ]
+    },
+    {
+      "applicability": "applicable",
+      "id": "security.secrets-hygiene",
+      "status": "covered",
+      "evidence": [
+        {
+          "type": "target_path",
+          "value": "SECURITY.md"
+        },
+        {
+          "type": "target_path",
+          "value": "docs/THREAT_MODEL.md"
+        },
+        {
+          "type": "target_path",
+          "value": ".gitignore"
+        },
+        {
+          "type": "other",
+          "value": "python -X utf8 scripts/check_secrets.py . 未检出高置信度秘密材料"
+        }
+      ]
+    },
+    {
+      "applicability": "applicable",
+      "id": "ui.review-materials",
+      "status": "missing",
+      "evidence": [
+        {
+          "type": "target_path",
+          "value": "docs/WIREFRAMES.md"
+        },
+        {
+          "type": "target_path",
+          "value": "docs/DESIGN_SPEC.md"
+        },
+        {
+          "type": "target_path",
+          "value": "docs/PRODUCT_BASELINE.md"
+        },
+        {
+          "type": "target_path",
+          "value": "docs/REVIEW_GUIDE.md"
+        }
+      ],
+      "notes": "索引文件已建立但明确标记未开始；尚无 design/wireframes、design/high-fidelity、prototype 实际产物，也不存在 CR，因为初始化基线尚未批准"
+    },
+    {
+      "applicability": "not_applicable",
+      "id": "deploy.deployment",
+      "not_applicable_reason": "applies_when 按当前 predicates 求值为 false；若项目事实变化必须重新评估",
+      "status": "not_applicable"
+    },
+    {
+      "applicability": "applicable",
+      "id": "docs.lifecycle-consistency",
+      "status": "covered",
+      "evidence": [
+        {
+          "type": "target_path",
+          "value": "docs/DECISIONS.md"
+        },
+        {
+          "type": "target_path",
+          "value": "scripts/check_doc_lifecycle.py"
+        },
+        {
+          "type": "other",
+          "value": "python -X utf8 scripts/check_doc_lifecycle.py --root . 检查通过"
+        }
+      ]
+    }
+  ],
+  "predicates": {
+    "has_deployment": {
+      "evidence": "项目是本地工具；仓库无部署配置，plan.md 明确本地启动 WebUI",
+      "source": "repo_evidence",
+      "value": "false"
+    },
+    "has_ui": {
+      "evidence": "plan.md 要求本地 WebUI、页面区块、交互状态和确认提示",
+      "source": "repo_evidence",
+      "value": "true"
+    },
+    "installed_runtime_asset": {
+      "evidence": "项目不是 agent skill 或 runtime 插件，无 SKILL.md 产物",
+      "source": "repo_evidence",
+      "value": "false"
+    },
+    "library_cli_or_skill": {
+      "evidence": "项目是本地应用/脚本，不作为库、CLI 或 skill 被其他项目依赖消费",
+      "source": "repo_evidence",
+      "value": "false"
+    },
+    "long_lived_project": {
+      "evidence": "用户要求建立 AGENTS、文档体系和初始化 commit，项目预期进入多阶段实现与维护",
+      "source": "user_answer",
+      "value": "true"
+    },
+    "multi_branch_parallel": {
+      "evidence": "当前不存在多条并行 feature 分支或多 worktree；用户选择常规短分支 + PR",
+      "source": "repo_evidence",
+      "value": "false"
+    },
+    "multi_doc": {
+      "evidence": "docs/ 下建立多份长期维护文档",
+      "source": "repo_evidence",
+      "value": "true"
+    },
+    "multi_domain": {
+      "evidence": "项目是单一本地工具领域，无多模块/多领域分层规则需求",
+      "source": "repo_evidence",
+      "value": "false"
+    },
+    "public_or_distributed": {
+      "evidence": "仓库配置 GitHub remote，用户要求补充公开分发许可证",
+      "source": "repo_evidence",
+      "value": "true"
+    },
+    "security_sensitive": {
+      "evidence": "plan.md 明确 v2rayN 数据库可能含真实节点凭据，禁止读取/复制/提交",
+      "source": "repo_evidence",
+      "value": "true"
+    },
+    "ships_agent_skills": {
+      "evidence": "项目不产出或分发 agent skill",
+      "source": "repo_evidence",
+      "value": "false"
+    },
+    "uses_agents_constraints": {
+      "evidence": "AGENTS.md 使用 CONSTRAINTS 约束区",
+      "source": "repo_evidence",
+      "value": "true"
+    },
+    "uses_ci_or_release": {
+      "evidence": "仓库当前无 .github/workflows、release 或自动发布配置",
+      "source": "repo_evidence",
+      "value": "false"
+    },
+    "uses_git": {
+      "evidence": "仓库存在 .git、初始 commit、main 分支和 SSH remote",
+      "source": "repo_evidence",
+      "value": "true"
+    }
+  },
+  "project_specific_extensions": [],
+  "schema_version": "1.0.0"
+}

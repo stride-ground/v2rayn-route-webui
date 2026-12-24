@@ -221,3 +221,18 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# v2rayn-route-webui local safety
+# Prevent real v2rayN data, SQLite files, backups, and local runtime config
+# from being committed. See docs/GITIGNORE_POLICY.md.
+*.db
+*.db-journal
+*.db-wal
+*.db-shm
+*.sqlite
+*.sqlite3
+*.sqlite-journal
+guiConfigs/
+backups/
+/config.json
+/.v2rayn-route-webui/

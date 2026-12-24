@@ -1,0 +1,73 @@
+# DECISIONS
+
+本文件记录决策、批准证据和替代方案。状态枚举：`proposed`、`approved`、`rejected`、`superseded`。只创建记录不等于批准；批准必须有用户明确证据。
+
+### D-0001：采用 plan.md 作为 v1 冻结实施输入
+
+- 状态：approved
+- 日期：2026-12-24
+- 批准证据：用户当次指令明确要求“根据plan补全readme”。
+- 决策：`plan.md` 是 v1 的原始实施入口、范围基线和 v2rayN 技术事实来源；入库版本中本机绝对路径已泛化。它是冻结输入，不作为持续更新的状态文档。
+- 替代方案：重新访谈并编写全新需求文档；直接在代码实现中隐式继承计划。
+- 影响：PRD/ARCHITECTURE/TEST_PLAN 从该计划提炼长期有效内容；后续新证据写 PROJECT_DISCOVERY，新决策写 DECISIONS，已批准基线实质变化走 CR。
+- 关联：[plan.md](../plan.md)、[PRD](PRD.md)、[ARCHITECTURE](ARCHITECTURE.md)
+
+### D-0002：许可证采用 MITNC-1.0，版权持有人为 stride-ground
+
+- 状态：approved
+- 日期：2026-12-24
+- 批准证据：用户当次指令要求“补全协议为MIT + NO CLAUDE License”；初始化问答中明确选择 Copyright 持有人为 `stride-ground`。
+- 决策：项目使用 MIT + NO CLAUDE License (MITNC-1.0)，SPDX 标识为 `LicenseRef-MITNC-1.0`，`LICENSE` 中版权行写 `Copyright (c) 2026 stride-ground`。
+- 替代方案：标准 MIT；其他 source-available 许可证；版权持有人写 `notebook` 或项目贡献者。
+- 影响：README 与 LICENSE 保持一致；由于该许可证排除特定主体，项目不得宣称自己是 OSI 开源许可证。
+- 关联：[LICENSE](../LICENSE)、[README.md](../README.md)
+
+### D-0003：本地作者身份与 AI 署名政策
+
+- 状态：approved
+- 日期：2026-12-24
+- 批准证据：初始化问答中，用户明确选择未来本地提交使用“notebook 当前配置”，并选择“不添加 AI 署名”。
+- 决策：未来本地提交使用 `notebook <yjpcrseukw@outlook.com>`，执行值以仓库本地 git config 为准；本项目不添加 AI 署名，若历史或待推送提交中出现 AI 署名，push 前必须剥离。
+- 替代方案：使用 `stride-ground` 作为本地 author；每次 push 前单独询问；允许保留 AI 署名。
+- 影响：AGENTS 顶部硬约束和 GIT_GOVERNANCE 记录该政策；commit 前必须检查 author 与署名。
+- 关联：[GIT_GOVERNANCE](GIT_GOVERNANCE.md)、[COMMIT_MESSAGES](COMMIT_MESSAGES.md)
+
+### D-0004：常规开发采用短分支 + PR，禁止直接 push main
+
+- 状态：approved
+- 日期：2026-12-24
+- 批准证据：初始化问答中，用户明确选择“短分支 + PR”。
+- 决策：默认分支为 `main`；政策上禁止直接 push `main`；常规功能使用短期分支，经人工审核与 PR 合入。push、PR、merge、tag、release 和远端设置变更均需当次明确授权。初始化基线按要求本地提交不构成后续 push 授权。
+- 替代方案：轻量 main 流；待确认前不做任何本地提交。
+- 影响：GIT_GOVERNANCE 与 AGENTS 记录该边界；merge 方式和分支清理策略仍待后续确认。
+- 关联：[GIT_GOVERNANCE](GIT_GOVERNANCE.md)
+
+### D-0005：初始化文档骨架与 AGENTS 约束区
+
+- 状态：approved
+- 日期：2026-12-24
+- 批准证据：用户当次指令明确要求“补全项目的agents.md和缺失的其他文档”，并在初始化问答中确认了 license、author、AI 署名和分支策略。
+- 决策：建立根 `AGENTS.md`、核心产品/架构/开发/测试文档、状态与决策文档、Git 治理、安全/版本/信息权威文档和 UI 审核材料索引。初始 AGENTS 约束区只写入用户已批准政策、plan.md 明确安全红线和稳定治理原则；未来任何约束区 mutation 必须按 AGENTS 第 13 条取得明确授权。
+- 替代方案：只补 README/LICENSE，不建立文档体系；把当前阶段和验证流水直接写入 AGENTS。
+- 影响：仓库具备零上下文续接入口；文档内容和阶段批准状态仍需用户在发现/需求/架构门审核。
+- 关联：[AGENTS.md](../AGENTS.md)、[INFORMATION_AUTHORITY](INFORMATION_AUTHORITY.md)、[STAGE_GATES](STAGE_GATES.md)
+
+### D-0006：版本与 release 控制基线
+
+- 状态：proposed
+- 日期：2026-12-24
+- 批准证据：初始化任务要求补齐缺失文档；用户尚未单独审核版本策略。
+- 决策：建议使用 Semantic Versioning，`VERSION` 初始为 `0.1.0-dev`；release tag 使用 `vX.Y.Z`；不自动发布、不自动 tag、不自动上传 artifact，所有 release/tag 操作需当次明确授权。
+- 替代方案：不维护版本号直到首个可用版本；使用日期版本。
+- 影响：若用户批准，VERSIONING 成为版本政策；若拒绝，可移除或调整 VERSION/CHANGELOG 机制。
+- 关联：[VERSIONING](VERSIONING.md)、[VERSION](../VERSION)、[CHANGELOG.md](../CHANGELOG.md)
+
+### D-0007：保留独立低保真、高保真、Demo 审核门
+
+- 状态：proposed
+- 日期：2026-12-24
+- 批准证据：初始化任务要求补齐项目文档；用户尚未审核阶段门裁剪。
+- 决策：建议即使页面简单，也保留独立低保真、高保真和可点击 Demo 门；各阶段可以轻量化，但默认不合并。是否合并高保真与 Demo 待用户明确批准。
+- 替代方案：取消高保真/Demo；将二者合并为一次轻量 UI 审核。
+- 影响：实现前需要至少完成低保真审核；未经许可跳过会违反 STAGE_GATES。
+- 关联：[STAGE_GATES](STAGE_GATES.md)、[REVIEW_GUIDE](REVIEW_GUIDE.md)
