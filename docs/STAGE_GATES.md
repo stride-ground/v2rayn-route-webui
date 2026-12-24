@@ -11,10 +11,7 @@
 | 阶段 | 产物与验证 | 人工审核重点 | 进入条件 |
 |---|---|---|---|
 | 发现/需求/架构 | [plan.md](../plan.md)、[PRD](PRD.md)、[ARCHITECTURE](ARCHITECTURE.md)、[THREAT_MODEL](THREAT_MODEL.md)、[TEST_PLAN](TEST_PLAN.md)、治理文档 | 范围、非目标、重大技术选择、安全红线、阶段配置 | 用户审核初始化文档 |
-| A 低保真 | `design/wireframes/` 可打开图稿 + [WIREFRAMES](WIREFRAMES.md) 页面/入口/跳转/状态索引 | 功能完整、区块位置、页面流程、危险操作确认位置；不审最终颜色字体 | 发现/需求/架构获批准 |
-| B 高保真 | `design/high-fidelity/` 实际图片/设计稿与预览 + [DESIGN_SPEC](DESIGN_SPEC.md) | 信息层级、桌面宽度、错误/空/加载/确认状态、A 阶段清单覆盖 | 低保真获批准 |
-| C 可点击 Demo | `prototype/` 或等价可运行页面，使用模拟/无凭据 fixture，支持正常/空/加载/错误状态切换 + [PRODUCT_BASELINE](PRODUCT_BASELINE.md) | 最终产品形态、交互文案、危险操作提示、是否允许进入实现 | 高保真获批准 |
-| 实现/联调 | `app.py`、`locations.py`、`routing_store.py`、`web/`、`tests/`；使用无凭据 fixture 联调 | 是否严格保持已批准基线；偏差必须走 CR | Demo/产品基线获批准 |
+| 实现/联调 | `app.py`、`locations.py`、`routing_store.py`、`web/`、`tests/`；使用无凭据 fixture 联调 | 是否严格保持已批准基线（页面结构、文案、交互、危险操作确认沿原 UI 门标准在实现 PR 上评审）；偏差必须走 CR | 发现/需求/架构获批准 |
 | 测试/审查/发布检查 | 自动测试、文档检查、安全扫描、手工冒烟记录、README 更新 | 验收结果、高风险项、真实写入边界、回滚/恢复验证 | 实现/联调完成且测试通过 |
 
 ## 裁剪表
@@ -24,7 +21,9 @@
 | 部署/远端服务验收 | 不适用 | 本项目是本地工具，无部署环境或远端服务 | 出现远端服务、自动更新或安装器分发时 |
 | 多分支并行 ownership/integration queue | 暂不适用 | 当前不并行维护多条 feature 分支 | 同时存在多条 feature 分支或多个 worktree 时 |
 | CI/CD 政策 | 暂不适用 | 当前无 CI 或 release 流程；实现后至少应重新评估单元测试 CI | 添加 `.github/workflows`、release 或自动检查时 |
-| 高保真/Demo 合并评审 | 未批准裁剪 | 默认保留独立门；合并评审须用户明确批准（现行决策见 [DECISIONS](DECISIONS.md) D-0007） | 用户明确批准轻量化合并评审后更新本表和 DECISIONS |
+| A 低保真门 | 已批准裁剪 | 功能简单、前端直接迭代成本低，用户明确指示不做保真产物直接实现（D-0014）；UI 评审改在实现 PR 上进行 | 交互复杂度超预期、范围扩大或用户要求时 |
+| B 高保真门 | 已批准裁剪 | 同上（D-0014） | 同上 |
+| C 可点击 Demo 门 | 已批准裁剪 | 真实 WebUI 实现成本与 mock Demo 相当，直接实现即可评审（D-0014）；测试仍只用无凭据 fixture | 同上 |
 
 ## 审核规则
 
@@ -40,8 +39,5 @@
 | 阶段 | 必须更新的索引/文档 |
 |---|---|
 | 发现/需求/架构 | PROJECT_DISCOVERY、PRD、ARCHITECTURE、TEST_PLAN、THREAT_MODEL、DECISIONS |
-| A 低保真 | WIREFRAMES、REVIEW_GUIDE、DECISIONS |
-| B 高保真 | DESIGN_SPEC、REVIEW_GUIDE、DECISIONS |
-| C 可点击 Demo | PRODUCT_BASELINE、REVIEW_GUIDE、DECISIONS |
-| 实现/联调 | DEVELOPMENT、README、TEST_PLAN（如策略变化）、DECISIONS（如偏差/决策） |
+| 实现/联调 | DEVELOPMENT、README、REVIEW_GUIDE、TEST_PLAN（如策略变化）、DECISIONS（如偏差/决策） |
 | 测试/发布检查 | README、CHANGELOG、DEVELOPMENT、DECISIONS |

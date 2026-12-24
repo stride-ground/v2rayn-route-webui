@@ -5,7 +5,7 @@
 ## 1. 目标环境
 
 - 平台：Windows。
-- Python：建议使用 `python` 命令可用的 Python 3.10+；最低版本仍待用户在架构审核中确认。
+- Python：3.10+（DECISIONS D-0011 批准基线），建议使用 `python` 命令可用的解释器。
 - 运行时依赖：仅 Python 标准库。
 - 测试框架：Python 标准库 `unittest`，不安装 pytest。
 - 前端：原生 HTML/CSS/JavaScript，无 npm、CDN 或外网资源。
@@ -15,16 +15,14 @@
 ## 2. 仓库初始化后的目录约定
 
 ```text
-app.py                  # 计划：启动入口、HTTP 服务、自动打开浏览器
-locations.py            # 计划：位置解析、config.json CRUD
-routing_store.py        # 计划：路由读取、托管副本、写入、恢复、备份
-web/                    # 计划：原生 WebUI
-tests/                  # 计划：unittest 与动态生成 fixture
+app.py                  # 启动入口、HTTP 服务、API 编排、自动打开浏览器
+locations.py            # 位置解析、常见位置扫描、config.json CRUD
+routing_store.py        # 路由读取、托管副本、写入、恢复、备份
+web/                    # 原生 WebUI（index.html / app.js / style.css）
+tests/                  # unittest 与动态生成的无凭据 fixture
 scripts/                # 文档、commit、Git 与安全检查
 docs/                   # 项目文档
 ```
-
-`app.py`、`locations.py`、`routing_store.py`、`web/` 和测试实现尚未开始；不要因为目录约定存在而声称功能已完成。
 
 ## 3. 文档与治理检查命令
 
@@ -46,14 +44,18 @@ python -X utf8 scripts\check_doc_lifecycle.py --root .
 - `check_doc_lifecycle.py` 检查决策编号、CR 引用和测试编号的一致性。
 - `check_agents_mutation.py` 主要用于 PR/diff 场景，作为 AGENTS 约束 mutation tripwire。
 
-## 4. 未来实现验证命令
-
-实现代码和测试后，目标命令为：
+## 4. 实现验证命令
 
 ```powershell
 python -X utf8 -m unittest discover -s tests -v
 python -X utf8 app.py
 ```
+
+工具自身数据目录可用环境变量 `V2RAYN_ROUTE_WEBUI_DATA_DIR` 覆盖（默认 `%LOCALAPPDATA%\v2rayn-route-webui`），便于演示实例和并行测试互不污染。
+
+辅助脚本：`scripts\make_icon.py` 重新生成 `web/favicon.ico`（纯标准库手工编码，改动设计后需重跑）；`scripts\New-DesktopShortcut.ps1` 在桌面创建启动快捷方式（优先 pythonw.exe 无窗口后台运行）。
+
+注意：Windows 上 `SO_REUSEADDR` 语义与 Linux 不同，允许重复绑定同一监听端口；服务单例依靠启动前探测 `/api/state` 实现，不能依赖 bind 失败。
 
 - 单元测试必须通过后再做真实 v2rayN 只读 inspect。
 - 未经用户明确确认，不得写入真实 v2rayN 数据库。
@@ -124,5 +126,5 @@ python -X utf8 scripts\check_commit_messages.py --file <message-file>
 - 改命令/环境/流程：更新本文件。
 - 改测试策略：更新 [TEST_PLAN](TEST_PLAN.md)。
 - 新批准或决策：更新 [DECISIONS](DECISIONS.md)。
-- 阶段或未决事项变化：更新 [PROJECT_STATUS](PROJECT_STATUS.md)。
+- 未决事项、事故或使用规则变化：更新 [PROJECT_STATUS](PROJECT_STATUS.md)；阶段/批准状态不写仓库文档（DECISIONS D-0012），以批准事件与 PR 现场推导。
 - 新增事实类型或权威位置：同步 [INFORMATION_AUTHORITY](INFORMATION_AUTHORITY.md) 与 `docs/authority-registry.json`。

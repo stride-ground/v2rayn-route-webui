@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>v2rayN 路由管理 WebUI</title>
+<link rel="stylesheet" href="/style.css">
+<link rel="icon" href="/favicon.ico">
+</head>
+<body>
+<header>
+  <div class="header-row">
+    <div>
+      <h1>v2rayN 路由管理</h1>
+      <p class="subtitle">把自定义网站加入「绕过大陆」直连规则 · 托管副本模式 · 写入前自动备份</p>
+    </div>
+    <button id="btn-shutdown" type="button" class="danger-outline small">关闭服务</button>
+  </div>
+</header>
+
+<div id="banner-running" class="banner warn hidden">
+  检测到 <strong>v2rayN 正在运行</strong>。建议先关闭 v2rayN 再写入；写入后需重启 v2rayN 或重新切换路由方案才会生效。
+</div>
+<div id="banner-msg" class="banner hidden"></div>
+
+<main>
+  <!-- 区块 1：v2rayN 位置 -->
+  <section id="sec-locations" class="card">
+    <h2>1. v2rayN 位置</h2>
+    <div class="row">
+      <select id="location-select" aria-label="历史位置"></select>
+      <button id="btn-loc-select" type="button">选择</button>
+      <button id="btn-loc-edit" type="button">编辑</button>
+      <button id="btn-loc-delete" type="button" class="danger-outline">删除</button>
+    </div>
+    <div class="row">
+      <input id="location-name" type="text" placeholder="名称（可选），如：便携版 v2rayN">
+    </div>
+    <div class="row">
+      <input id="location-path" type="text" placeholder="路径：程序目录 / 数据目录 / guiConfigs / guiNDB.db / v2rayN.exe">
+      <button id="btn-loc-add" type="button">新增位置</button>
+    </div>
+    <div class="row">
+      <button id="btn-loc-verify" type="button" class="secondary">验证路径</button>
+      <button id="btn-loc-scan" type="button" class="secondary">扫描常见位置</button>
+    </div>
+    <p id="location-resolved" class="muted"></p>
+    <div id="scan-results" class="hidden"></div>
+  </section>
+
+  <!-- 区块 2：路由方案 -->
+  <section id="sec-profiles" class="card">
+    <h2>2. 路由方案</h2>
+    <p class="muted">选择要管理的「绕过大陆」源方案；脚本只会修改它的 <strong>-WebUI托管</strong> 副本，原方案保持不动。</p>
+    <table id="profile-table">
+      <thead>
+        <tr><th>备注</th><th>规则数</th><th>状态</th><th>类型</th></tr>
+      </thead>
+      <tbody></tbody>
+    </table>
+    <p id="profiles-empty" class="muted hidden">请先选择位置。</p>
+  </section>
+
+  <!-- 区块 3：自定义网站 -->
+  <section id="sec-sites" class="card">
+    <h2>3. 自定义网站</h2>
+    <div class="row">
+      <input id="site-input" type="text" placeholder="输入域名或 URL，如 example.com 或 https://example.com/path">
+      <button id="btn-site-add" type="button">添加</button>
+    </div>
+    <details>
+      <summary>批量添加（每行一个）</summary>
+      <textarea id="site-batch" rows="4" placeholder="example.com&#10;https://www.example.org/path"></textarea>
+      <button id="btn-site-batch-add" type="button">批量添加</button>
+    </details>
+    <ul id="site-list" class="site-list"></ul>
+    <div class="row">
+      <button id="btn-site-clear" type="button" class="danger-outline">清空脚本域名</button>
+      <button id="btn-apply" type="button" class="primary">写入 v2rayN</button>
+    </div>
+  </section>
+
+  <!-- 区块 4：规则分类视图 -->
+  <section id="sec-rules" class="card">
+    <h2>4. 规则分类视图</h2>
+    <p id="rules-context" class="muted"></p>
+    <div id="rules-groups"></div>
+    <p id="rules-empty" class="muted hidden">选择路由方案后显示规则分类。</p>
+  </section>
+
+  <!-- 区块 5：备份与恢复 -->
+  <section id="sec-backup" class="card">
+    <h2>5. 备份与恢复</h2>
+    <p>最近备份时间：<span id="backup-time" class="muted">尚无备份</span></p>
+    <p class="muted">每次写入前都会自动备份完整 RoutingItem 表到本机用户数据目录。一键恢复会把原「绕过大陆」方案重新设为 active。</p>
+    <button id="btn-restore" type="button" class="danger">一键恢复初始化</button>
+  </section>
+</main>
+
+<!-- 确认对话框 -->
+<dialog id="confirm-dialog">
+  <h3 id="confirm-title">确认</h3>
+  <div id="confirm-body"></div>
+  <label id="risk-row" class="hidden">
+    <input type="checkbox" id="risk-checkbox"> 我已了解风险（v2rayN 正在运行，仍要写入）
+  </label>
+  <div class="dialog-actions">
+    <button id="confirm-cancel" type="button">取消</button>
+    <button id="confirm-ok" type="button" class="primary">确认执行</button>
+  </div>
+</dialog>
+
+<script src="/app.js"></script>
+</body>
+</html>

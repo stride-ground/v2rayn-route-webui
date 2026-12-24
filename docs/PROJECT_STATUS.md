@@ -18,7 +18,7 @@
 
 | 字段 | 当前值 | 证据/链接 | 更新时间 |
 |---|---|---|---|
-| 项目生命周期 | 初始化完成，处于 UI 审核门流程早期（低保真产物未开始） | [PRD](PRD.md)、[STAGE_GATES](STAGE_GATES.md) | 2026-12-24 |
+| 项目生命周期 | 初始化完成，基线已批准；UI 审核门已裁剪（D-0014），路径为 实现 PR→测试/发布检查 | [PRD](PRD.md)、[STAGE_GATES](STAGE_GATES.md) | 2026-12-24 |
 | 常规授权边界 | push、创建/合并 PR、release/tag、仓库设置和分支删除按当次明确授权执行 | [GIT_GOVERNANCE](GIT_GOVERNANCE.md) | 2026-12-24 |
 | 状态查询方式 | 执行状态不写入本文件；按"状态使用规则"现场查询 git、GitHub 与 PR | 本文件 | 2026-12-24 |
 
@@ -51,7 +51,6 @@
 | ID | 问题 | 阻塞什么 | 提议处理 | 状态 |
 |---|---|---|---|---|
 | Q-0001 | "扫描常见位置"的便携版候选目录清单待确认 | v1 位置扫描实现 | 低保真阶段前确认 | open |
-| Q-0002 | merge 方式和合并后分支清理策略待确认 | 首个 PR merge | 首次 merge 前确认 | open |
 | Q-0003 | 版本与 release 控制基线仍为 proposed | release 流程 | 用户审核 D-0006 | open |
 | Q-0004 | 是否引入 CI 尚未决定 | 质量门禁自动化 | 实现阶段前评估 | open |
 | Q-0006 | 上游模板问题（issue <https://github.com/ai-project-hub-sg/agents-md-authoring/issues/71>）与终态对齐 | 无阻塞；跟踪项 | 上游修复后评估对齐 | open |

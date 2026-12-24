@@ -49,8 +49,8 @@
 - 默认分支：`main`。
 - 是否允许直接 push 默认分支：否。
 - 常规功能分支命名：`feat/<short-kebab>`；修复：`fix/<short-kebab>`；维护：`chore/<short-kebab>`。
-- 合并方式：待确认；确认前不得合并 PR。
-- 合并后是否删除本地/远端分支：待确认；删除远端分支永远需要当次明确授权。
+- 合并方式：squash merge（D-0013）；squash commit message 必须显式采用符合 [COMMIT_MESSAGES](COMMIT_MESSAGES.md) 规范的完整消息，不使用平台默认拼接。
+- 合并后分支清理：**已合并**分支例行删除本地与远端，属常规清理不需逐次授权（D-0013）；未合并分支的删除仍需当次明确授权。
 - 多分支并行时是否需要 ownership/integration queue：当前不适用；一旦并行维护多条 feature 分支或多个 worktree，必须补齐 `docs/BRANCHING.md` 与 ownership/integration queue。
 
 仓库初始化基线可以在本地 `main` 上提交，因为用户明确要求创建初始化 commit 且本次不 push；这不构成以后直接 push `main` 的授权。
