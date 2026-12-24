@@ -11,7 +11,7 @@
 > 详细记录、检查流程和变更日志见 [GIT_GOVERNANCE](docs/GIT_GOVERNANCE.md)。
 <!-- CONSTRAINTS:END -->
 
-本文件只保存稳定约束、必读入口和文档地图。阶段、批准状态、未决事项和事故记录统一读写 [PROJECT_STATUS](docs/PROJECT_STATUS.md)；执行状态、验证证据和外部实时事实按事实源查询，不写死在本文。
+本文件只保存稳定约束、必读入口和文档地图。状态使用规则、长期基线、未决事项、事故记录和外部事实索引统一读写 [PROJECT_STATUS](docs/PROJECT_STATUS.md)；阶段与批准状态不写入任何仓库文档——批准事件查 [DECISIONS](docs/DECISIONS.md)，执行状态、验证证据和外部实时事实按事实源查询，不写死在本文。
 
 ## 每次任务开始时的最低阅读
 
@@ -34,14 +34,14 @@
 
 | 目的/任务 | 先读 | 修改后记录到哪里 |
 |---|---|---|
-| 状态索引、批准快照、未决事项 | [PROJECT_STATUS](docs/PROJECT_STATUS.md) | [PROJECT_STATUS](docs/PROJECT_STATUS.md) |
+| 状态使用规则、未决事项、事故记录 | [PROJECT_STATUS](docs/PROJECT_STATUS.md) | [PROJECT_STATUS](docs/PROJECT_STATUS.md) |
 | 原始实施基线与 v2rayN 技术事实 | [plan.md](plan.md) | 冻结输入；新事实写 [PROJECT_DISCOVERY](docs/PROJECT_DISCOVERY.md)，新决策写 [DECISIONS](docs/DECISIONS.md) |
 | 项目目标、范围、验收标准 | [PRD](docs/PRD.md) | 批准后实质变化先建 `docs/changes/CR-<id>.md` |
 | 调研证据、初始化事实、风险 | [PROJECT_DISCOVERY](docs/PROJECT_DISCOVERY.md) | 新证据写入该文件；形成选择后同步 [DECISIONS](docs/DECISIONS.md) |
 | 架构、模块边界、数据流、备份恢复 | [ARCHITECTURE](docs/ARCHITECTURE.md) | 结构变化时更新 |
 | 开发命令、环境、维护流程 | [DEVELOPMENT](docs/DEVELOPMENT.md) | 命令或流程变化时更新；commit/PR/CI 验证证据分别写 commit message、PR body 和 Checks |
 | 测试策略与验收设计 | [TEST_PLAN](docs/TEST_PLAN.md) | 测试策略变化时更新；失败/事故写 PROJECT_STATUS，例行结果不写流水 |
-| 阶段审核门与裁剪理由 | [STAGE_GATES](docs/STAGE_GATES.md) | 阶段配置变化时更新；状态写 PROJECT_STATUS |
+| 阶段审核门与裁剪理由 | [STAGE_GATES](docs/STAGE_GATES.md) | 阶段配置变化时更新；各阶段批准证据写 DECISIONS，评审以 PR 为载体 |
 | 决策、批准证据、替代方案 | [DECISIONS](docs/DECISIONS.md) | 新决策或批准立即更新 |
 | AI 署名、作者身份、push/merge 权限、远端传输与凭据边界 | [GIT_GOVERNANCE](docs/GIT_GOVERNANCE.md) | 政策和证据变化时更新 |
 | commit message 规范 | [COMMIT_MESSAGES](docs/COMMIT_MESSAGES.md) | 规范变化时更新 |

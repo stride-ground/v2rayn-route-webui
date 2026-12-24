@@ -4,16 +4,17 @@
   "facts": [
     {
       "id": "project-status",
-      "description": "阶段、批准快照、未决事项、事故记录和外部事实索引",
+      "description": "状态使用规则、长期人工控制基线、未决问题、事故记录和外部事实索引；阶段/批准/执行状态不属于任何仓库文档，按事实源现场查询",
       "authority": "docs/PROJECT_STATUS.md",
       "forbiddenElsewhere": [
         "当前阶段：",
         "最近明确批准：",
+        "## 状态快照",
+        "## 批准快照",
         "## 验证快照"
       ],
       "allowedIn": [
-        "docs/PROJECT_STATUS.md",
-        "docs/DECISIONS.md"
+        "docs/PROJECT_STATUS.md"
       ]
     },
     {
