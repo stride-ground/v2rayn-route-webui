@@ -4,6 +4,20 @@
 
 ## 作者身份政策
 
+### 机器执法：author-drift-guard contract v2 配置模式（临时方案）
+
+本仓库已按用户指令 opt-in author-drift-guard contract v2 配置模式，作为上游模板（agents-md-authoring）完成 v2 迭代前的临时方案。机器权威文件：
+
+- 配置：仓库根 `author-drift-guard.json`（v1 闭集 schema）；`identity_mechanism=repo-local-config`，`policy=ask_each_time`——唯一 conforming policy，语义为命中名单门或 baseline 门时暂停、由人选择四条处置之一，不是每次 push 都询问。
+- 允许身份名单（roster）唯一权威：`governance/identity-roster.jsonl`（`identity-roster-jsonl-v1`）。禁止在 `AGENTS*.md` 或任何约束区添加 roster 行（`允许身份：`）——配置模式下那构成多权威结构硬错误。
+- email hygiene：所有 tracked 文件的 CONSTRAINTS 标记块内禁止裸邮箱；身份邮箱只记录在 roster 与本节人类可读表格中。
+- 事件落库：hook 输出的去身份化 confirmation event 按配置指向本文件「变更日志」一节；本工具只输出事件与落库配方，不擅自修改本文件。
+- 执行边界：pre-push hook 只覆盖本机本仓库的 git push；`--no-verify`、GitHub 网页端、其他机器、删除 hook 均不在覆盖范围。hook 安装状态用上游仓库的 `install.sh -r <repo> --status` 现场查询，不写入本文档。
+
+机制选举决策见 [DECISIONS](DECISIONS.md) D-0008。下方人类可读身份表表达治理意图；它与 roster 应保持一致，若失步，hook 机械上按 roster 执行，失步本身视为待修正问题。
+
+### 人类可读身份表
+
 | 场景 | 允许身份 | 处理方式 |
 |---|---|---|
 | 本地普通提交 | `notebook <yjpcrseukw@outlook.com>` | 提交前检查 author/committer；执行值以仓库本地 git config 为准 |
@@ -80,3 +94,4 @@
 | 日期 | 变化 | 原因/证据 |
 |---|---|---|
 | 2026-12-24 | 初始记录 author、AI 署名、短分支 + PR 与 SSH-first 政策 | 用户初始化问答与 [DECISIONS](DECISIONS.md) D-0003、D-0004 |
+| 2026-12-24 | opt-in author-drift-guard contract v2 配置模式：新增 `author-drift-guard.json` 与 `governance/identity-roster.jsonl`，安装 pre-push hook，AGENTS.md 约束区身份行移除裸邮箱 | 用户当次指令（上游模板 v2 迭代完成前的临时方案）；[DECISIONS](DECISIONS.md) D-0008 |

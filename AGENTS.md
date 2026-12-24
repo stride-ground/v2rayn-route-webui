@@ -4,7 +4,7 @@
 > ⚠️ **AI 署名约定**（AI Signature Policy）：本项目不添加 AI 署名；若历史或待推送提交中出现 AI 署名，**push 前必须剥离署名**。
 > 详细记录、检查流程和变更日志见 [GIT_GOVERNANCE](docs/GIT_GOVERNANCE.md)。
 >
-> ⚠️ **贡献者身份约定**（Author Identity Policy）：本地提交使用 `notebook <yjpcrseukw@outlook.com>`；发现其他作者身份时暂停并询问。
+> ⚠️ **贡献者身份约定**（Author Identity Policy）：push 前由 pre-push hook 按 `author-drift-guard.json` 机器检查作者身份漂移；机制、名单权威与处置流程见 [GIT_GOVERNANCE](docs/GIT_GOVERNANCE.md)。
 > 详细记录、检查流程和变更日志见 [GIT_GOVERNANCE](docs/GIT_GOVERNANCE.md)。
 >
 > ⚠️ **远端传输约定**（Remote Transport Policy）：Git clone/fetch/pull/push 默认优先 SSH；HTTP(S) Git remote 仅允许显式记录的例外；PR/API 等非 Git transport 操作如获授权，可使用 token + HTTPS。

@@ -64,6 +64,29 @@
       ]
     },
     {
+      "id": "author-drift-config",
+      "description": "作者身份漂移检查的机器执法配置（身份机制、名单门策略、roster 与事件落库指针）",
+      "authority": "author-drift-guard.json",
+      "forbiddenElsewhere": [],
+      "allowedIn": [
+        "author-drift-guard.json",
+        "docs/GIT_GOVERNANCE.md"
+      ]
+    },
+    {
+      "id": "identity-roster",
+      "description": "允许身份名单（机器可读 roster，identity-roster-jsonl-v1）",
+      "authority": "governance/identity-roster.jsonl",
+      "forbiddenElsewhere": [
+        "允许身份："
+      ],
+      "allowedIn": [
+        "governance/identity-roster.jsonl",
+        "docs/GIT_GOVERNANCE.md",
+        "docs/DECISIONS.md"
+      ]
+    },
+    {
       "id": "commit-policy",
       "description": "commit message 结构、语言、正文与验证要求",
       "authority": "docs/COMMIT_MESSAGES.md",

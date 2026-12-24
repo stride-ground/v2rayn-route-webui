@@ -16,6 +16,7 @@
 | 操作细节 | 环境、命令、开发顺序、文档同步 | [DEVELOPMENT](DEVELOPMENT.md) |
 | 测试策略 | 测试矩阵、fixture 原则、验收冒烟 | [TEST_PLAN](TEST_PLAN.md) |
 | Git 政策 | 作者身份、AI 署名、push/merge、远端传输 | [GIT_GOVERNANCE](GIT_GOVERNANCE.md) |
+| 作者身份机器执法 | 漂移检查配置、允许身份名单（roster） | `author-drift-guard.json`、`governance/identity-roster.jsonl`（human 政策意图仍在 GIT_GOVERNANCE） |
 | commit 规范 | message 格式、正文、验证、机器检查 | [COMMIT_MESSAGES](COMMIT_MESSAGES.md) |
 | 安全政策 | 资产、威胁、凭据边界、泄漏响应 | [SECURITY.md](../SECURITY.md)、[THREAT_MODEL](THREAT_MODEL.md) |
 | 版本政策 | VERSION、tag、release 授权边界 | [VERSIONING](VERSIONING.md) |

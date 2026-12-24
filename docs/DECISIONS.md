@@ -71,3 +71,13 @@
 - 替代方案：取消高保真/Demo；将二者合并为一次轻量 UI 审核。
 - 影响：实现前需要至少完成低保真审核；未经许可跳过会违反 STAGE_GATES。
 - 关联：[STAGE_GATES](STAGE_GATES.md)、[REVIEW_GUIDE](REVIEW_GUIDE.md)
+
+### D-0008：采用 author-drift-guard contract v2 配置模式作为作者身份治理临时方案
+
+- 状态：approved
+- 日期：2026-12-24
+- 批准证据：用户当次指令指出 AGENTS.md 贡献者身份约束不符合 author-drift-guard 规范，明确指示"使用 author-drift-guard 的方案作为临时方案"，且不参考 agents-md-authoring 与 ai-project-discovery（两者处于 v2 迭代中）；上游模板修复由上游自行处理。
+- 决策：opt-in contract v2 配置模式——仓库根 `author-drift-guard.json`（`identity_mechanism=repo-local-config`、`policy=ask_each_time`）；roster 唯一权威为 `governance/identity-roster.jsonl`（`identity-roster-jsonl-v1`）；confirmation event 落库指针为 GIT_GOVERNANCE「变更日志」；安装 pre-push dispatcher hook；AGENTS.md 约束区身份行不再承载邮箱与名单。
+- 替代方案：legacy fallback（AGENTS.md `允许身份：` 行）——上游明确仅为迁移兼容格式，非新项目推荐终态；等待上游模板 v2 迭代完成后再 opt-in——但初始化写出的散文格式在 hook 下实为结构硬错误（fail-closed），等待期间无任何可用保护。
+- 影响：约束区 email hygiene 要求所有 CONSTRAINTS 标记块无裸邮箱；roster 修改需按 mutation policy 记录；上游模板问题已提交 issue 跟踪，模板 v2 迭代完成后按上游终态对齐本临时方案。
+- 关联：[GIT_GOVERNANCE](GIT_GOVERNANCE.md)、`author-drift-guard.json`、`governance/identity-roster.jsonl`

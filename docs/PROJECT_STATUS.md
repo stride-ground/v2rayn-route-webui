@@ -22,6 +22,7 @@
 | Git 身份与署名 | 用户 | 2026-12-24 | 本地 author 使用当前 repo-local `notebook` 配置；不添加 AI 署名 | D-0003 |
 | 分支策略 | 用户 | 2026-12-24 | 常规开发短分支 + PR；禁止直接 push `main` | D-0004 |
 | 初始化文档骨架 | 用户 | 2026-12-24 | 授权创建 AGENTS 与缺失文档；具体内容仍待本阶段审核 | D-0005 |
+| 作者身份机器治理 | 用户 | 2026-12-24 | opt-in author-drift-guard contract v2 配置模式作为临时方案；约束区身份行按用户确认的 diff 改为指针形式 | D-0008 |
 
 文件存在、自评通过、沉默或超时都不是批准；新批准同时写入 [DECISIONS](DECISIONS.md)。
 
@@ -49,6 +50,8 @@
 5. merge 方式和合并后分支清理策略待确认；确认前不得 merge PR 或删除分支。
 6. 版本与 release 控制基线仍为 D-0006 proposed。
 7. 是否引入 CI 尚未决定；当前没有 CI 配置证据。
+8. `stride-ground <yjpcrseukw@outlook.com>`（GitHub 平台侧身份）是否加入 `governance/identity-roster.jsonl` 待确认：短分支 + PR 流程下 web merge 会持续产生该作者的提交，不入 roster 则每次含此类提交的 push 都会命中名单门需人工确认；上游 agents-md-authoring 的 roster 先例是纳入平台侧身份并注明 context。
+9. 上游模板问题已报 issue <https://github.com/ai-project-hub-sg/agents-md-authoring/issues/71>；待上游模板 v2 迭代完成后按终态对齐本仓临时方案（D-0008）。
 
 ## 不适用项
 
