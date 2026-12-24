@@ -1,6 +1,6 @@
 # PRODUCT_BASELINE
 
-- 阶段：C 可点击 Demo / 产品基线
+- 阶段：C 可点击 Demo / 产品基线（该门已经 [DECISIONS](DECISIONS.md) D-0014 裁剪；本文件保留为重新启用时的索引模板）
 - 本文件用途：Demo 与最终产品形态基线索引
 
 ## 重要边界
