@@ -239,7 +239,7 @@ schema 存在版本漂移：旧版本可能有 `Locked`，新版本可能有 `Ru
 
 ## 6. API 设计
 
-计划 JSON API：
+JSON API：
 
 ```text
 GET    /api/state
@@ -249,10 +249,13 @@ PUT    /api/locations/<id>
 DELETE /api/locations/<id>
 POST   /api/locations/<id>/select
 POST   /api/locations/scan-common
+POST   /api/locations/verify
 POST   /api/inspect
 POST   /api/apply
 POST   /api/restore
 ```
+
+`POST /api/locations/verify` 为规格列表外的增量端点：输入候选路径、返回解析结果与诊断，供 UI 在保存位置前预检，不产生任何写入。
 
 `POST /api/apply` 输入：
 
@@ -288,6 +291,6 @@ API 错误响应应包含机器可读 `code`、中文 `message`、可选 `detail
 
 ## 9. 未决架构问题
 
-1. Python 最低版本：建议 3.10+，待确认。
-2. v2rayN 运行时是否允许勾选“我已了解风险”后继续写入：建议默认阻止，待产品审核确认。
-3. 空网站集合 apply 时删除脚本规则还是保留空规则：建议删除脚本规则以保持语义一致，待实现测试确认。
+1. Python 最低版本：已定 3.10+（DECISIONS D-0011）。
+2. v2rayN 运行时写入：已按 PRD 实现为默认阻止、用户显式勾选“我已了解风险”（`risk_acknowledged`）后可继续；行为测试见 T-0609 对应用例。
+3. 空网站集合 apply：已实现为删除脚本规则（语义一致），行为测试见 T-0309 对应用例。
