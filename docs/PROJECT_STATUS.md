@@ -54,7 +54,6 @@
 | Q-0002 | merge 方式和合并后分支清理策略待确认 | 首个 PR merge | 首次 merge 前确认 | open |
 | Q-0003 | 版本与 release 控制基线仍为 proposed | release 流程 | 用户审核 D-0006 | open |
 | Q-0004 | 是否引入 CI 尚未决定 | 质量门禁自动化 | 实现阶段前评估 | open |
-| Q-0005 | stride-ground 账号的 API 凭据未配置，分支保护等仓库设置操作无法以正确身份执行 | main 分支保护设置 | 用户在 `~/.github-ops-aliases` 配置映射后由 agent 执行，或用户网页操作 | open |
 | Q-0006 | 上游模板问题（issue <https://github.com/ai-project-hub-sg/agents-md-authoring/issues/71>）与终态对齐 | 无阻塞；跟踪项 | 上游修复后评估对齐 | open |
 | Q-0007 | GOVERNANCE_COVERAGE artifact 为初始化时点快照，部分陈述已过时；v2 语义下其存废/重求值方式待定 | 无阻塞 | 用户决定重新求值、裁剪或移除 | open |
 
