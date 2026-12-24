@@ -8,7 +8,7 @@
 
 | 阶段 | 产物与验证 | 人工审核重点 | 进入条件 | 状态 |
 |---|---|---|---|---|
-| 发现/需求/架构 | [plan.md](../plan.md)、[PRD](PRD.md)、[ARCHITECTURE](ARCHITECTURE.md)、[THREAT_MODEL](THREAT_MODEL.md)、[TEST_PLAN](TEST_PLAN.md)、治理文档 | 范围、非目标、重大技术选择、安全红线、阶段配置 | 用户审核初始化文档 | 待审核 |
+| 发现/需求/架构 | [plan.md](../plan.md)、[PRD](PRD.md)、[ARCHITECTURE](ARCHITECTURE.md)、[THREAT_MODEL](THREAT_MODEL.md)、[TEST_PLAN](TEST_PLAN.md)、治理文档 | 范围、非目标、重大技术选择、安全红线、阶段配置 | 用户审核初始化文档 | 已批准（2026-12-24，D-0010） |
 | A 低保真 | `design/wireframes/` 可打开图稿 + [WIREFRAMES](WIREFRAMES.md) 页面/入口/跳转/状态索引 | 功能完整、区块位置、页面流程、危险操作确认位置；不审最终颜色字体 | 发现/需求/架构获批准 | 未开始 |
 | B 高保真 | `design/high-fidelity/` 实际图片/设计稿与预览 + [DESIGN_SPEC](DESIGN_SPEC.md) | 信息层级、桌面宽度、错误/空/加载/确认状态、A 阶段清单覆盖 | 低保真获批准 | 未开始 |
 | C 可点击 Demo | `prototype/` 或等价可运行页面，使用模拟/无凭据 fixture，支持正常/空/加载/错误状态切换 + [PRODUCT_BASELINE](PRODUCT_BASELINE.md) | 最终产品形态、交互文案、危险操作提示、是否允许进入实现 | 高保真获批准 | 未开始 |

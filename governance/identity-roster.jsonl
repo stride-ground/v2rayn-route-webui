@@ -1,2 +1,3 @@
 {"_meta":{"format":"identity-roster","version":1,"authority":"docs/GIT_GOVERNANCE.md 作者身份政策一节与 docs/DECISIONS.md D-0003/D-0008","mutation_policy":"只有经用户明确授权、写入 DECISIONS.md 并在 docs/GIT_GOVERNANCE.md 变更日志记录后方可修改"}}
 {"name":"notebook","email":"yjpcrseukw@outlook.com","context":"本机 repo-local identity","added":"2026-12-24"}
+{"name":"stride-ground","email":"yjpcrseukw@outlook.com","context":"GitHub 平台侧身份（web 初始提交与 merge 操作作者串），不作为本地提交身份","added":"2026-12-24"}

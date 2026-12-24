@@ -64,10 +64,10 @@
 
 ### D-0007：保留独立低保真、高保真、Demo 审核门
 
-- 状态：proposed
+- 状态：approved
 - 日期：2026-12-24
-- 批准证据：初始化任务要求补齐项目文档；用户尚未审核阶段门裁剪。
-- 决策：建议即使页面简单，也保留独立低保真、高保真和可点击 Demo 门；各阶段可以轻量化，但默认不合并。是否合并高保真与 Demo 待用户明确批准。
+- 批准证据：2026-12-24 用户当次"批准"覆盖初始化基线文档包；合并高保真/Demo 未获明确批准，按既定默认确认保留独立门。
+- 决策：即使页面简单，也保留独立低保真、高保真和可点击 Demo 门；各阶段可以轻量化，但默认不合并。是否合并高保真与 Demo 待用户明确批准——截至批准日未获合并授权，维持独立门。
 - 替代方案：取消高保真/Demo；将二者合并为一次轻量 UI 审核。
 - 影响：实现前需要至少完成低保真审核；未经许可跳过会违反 STAGE_GATES。
 - 关联：[STAGE_GATES](STAGE_GATES.md)、[REVIEW_GUIDE](REVIEW_GUIDE.md)
@@ -81,3 +81,33 @@
 - 替代方案：legacy fallback（AGENTS.md `允许身份：` 行）——上游明确仅为迁移兼容格式，非新项目推荐终态；等待上游模板 v2 迭代完成后再 opt-in——但初始化写出的散文格式在 hook 下实为结构硬错误（fail-closed），等待期间无任何可用保护。
 - 影响：约束区 email hygiene 要求所有 CONSTRAINTS 标记块无裸邮箱；roster 修改需按 mutation policy 记录；上游模板问题已提交 issue 跟踪，模板 v2 迭代完成后按上游终态对齐本临时方案。
 - 关联：[GIT_GOVERNANCE](GIT_GOVERNANCE.md)、`author-drift-guard.json`、`governance/identity-roster.jsonl`
+
+### D-0009：stride-ground 平台侧身份纳入 roster
+
+- 状态：approved
+- 日期：2026-12-24
+- 批准证据：用户当次明确指令"stride-ground 纳入"。
+- 决策：`governance/identity-roster.jsonl` 增加 `stride-ground <yjpcrseukw@outlook.com>`，context 注明其为 GitHub 平台侧身份（web 初始提交与 merge 操作作者串），不作为本地提交身份。
+- 替代方案：不纳入，每次含平台提交的 push 命中名单门人工确认——短分支 + PR 流程下 web merge 会持续产生该作者提交，噪音大且无上安全收益；上游 agents-md-authoring roster 先例亦为纳入平台侧身份。
+- 影响：本地提交身份政策不变（仍只有 notebook）；roster 是 push 合法性认可而非本地使用许可；GIT_GOVERNANCE 人类可读身份表与 roster 自此一致。
+- 关联：[GIT_GOVERNANCE](GIT_GOVERNANCE.md)、`governance/identity-roster.jsonl`、D-0003、D-0008
+
+### D-0010：批准发现/需求/架构初始化基线
+
+- 状态：approved
+- 日期：2026-12-24
+- 批准证据：用户当次明确指令"批准"（针对 PROJECT_STATUS 未决事项 1 的审核问题）。
+- 决策：批准 PRD、ARCHITECTURE、THREAT_MODEL、TEST_PLAN 与治理文档作为后续实现基线；阶段门推进到 A 低保真（未开始）。
+- 替代方案：继续停留在待审核状态——会阻塞全部后续阶段；用户已审核并选择推进。
+- 影响：A 低保真阶段进入条件满足；实现/联调仍须依次通过 A/B/C 三门；基线实质变化走 CR 变更控制。
+- 关联：[STAGE_GATES](STAGE_GATES.md)、[REVIEW_GUIDE](REVIEW_GUIDE.md)、[PROJECT_STATUS](PROJECT_STATUS.md)
+
+### D-0011：Python 最低版本定为 3.10+
+
+- 状态：approved
+- 日期：2026-12-24
+- 批准证据：用户当次明确指令"批准"（针对 PROJECT_STATUS 未决事项 2 的确认问题）。
+- 决策：项目以 Python 3.10 为最低支持版本，仅使用标准库。
+- 替代方案：更低版本（3.8/3.9）扩大兼容面——无明确需求，且 3.10 的结构模式匹配等特性有利于实现；更高最低版本无理由排除旧环境。
+- 影响：DEVELOPMENT/TEST_PLAN 中版本矩阵以此为准；author-drift-guard hook 的 Python>=3.8 要求自动满足。
+- 关联：[DEVELOPMENT](DEVELOPMENT.md)、[TEST_PLAN](TEST_PLAN.md)

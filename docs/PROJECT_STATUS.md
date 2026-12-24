@@ -7,11 +7,11 @@
 | 字段 | 值 |
 |---|---|
 | 快照时间 | 2026-12-24 |
-| 阶段 | 发现/需求/架构 |
-| 状态 | 待审核 |
+| 阶段 | A 低保真 |
+| 状态 | 未开始（发现/需求/架构基线已批准，进入条件满足） |
 | 当前分支/远端 | 实时状态不入库；本快照编制时位于本地 `main`，remote `origin` 为 SSH 形式；实时状态用 `git status --short --branch` 和 `git remote -v` 查询 |
-| 允许修改范围 | 初始化文档、LICENSE、`.gitignore`、治理检查脚本；不允许实现 `app.py`/`web/`/正式写入逻辑，不允许写入真实 v2rayN |
-| 下一门 | 用户审核发现/需求/架构初始化文档 |
+| 允许修改范围 | A 低保真阶段产物（`design/wireframes/`、WIREFRAMES 等索引文档）与治理维护；不允许实现 `app.py`/`web/`/正式写入逻辑，不允许写入真实 v2rayN |
+| 下一门 | 用户审核 A 低保真 wireframe 产物（产物尚未开始） |
 
 ## 批准快照
 
@@ -23,6 +23,10 @@
 | 分支策略 | 用户 | 2026-12-24 | 常规开发短分支 + PR；禁止直接 push `main` | D-0004 |
 | 初始化文档骨架 | 用户 | 2026-12-24 | 授权创建 AGENTS 与缺失文档；具体内容仍待本阶段审核 | D-0005 |
 | 作者身份机器治理 | 用户 | 2026-12-24 | opt-in author-drift-guard contract v2 配置模式作为临时方案；约束区身份行按用户确认的 diff 改为指针形式 | D-0008 |
+| roster 纳入平台侧身份 | 用户 | 2026-12-24 | `stride-ground`（GitHub 平台侧身份）纳入 `governance/identity-roster.jsonl` | D-0009 |
+| 发现/需求/架构基线 | 用户 | 2026-12-24 | 批准 PRD/ARCHITECTURE/THREAT_MODEL/TEST_PLAN 与治理文档作为实现基线；阶段门推进至 A 低保真 | D-0010 |
+| Python 最低版本 | 用户 | 2026-12-24 | Python 3.10+，仅标准库 | D-0011 |
+| 审核门形态 | 用户 | 2026-12-24 | 保留独立低保真/高保真/Demo 门（合并未获明确批准，按默认确认） | D-0007 |
 
 文件存在、自评通过、沉默或超时都不是批准；新批准同时写入 [DECISIONS](DECISIONS.md)。
 
@@ -43,15 +47,11 @@
 
 ## 未决事项
 
-1. 用户尚未批准发现/需求/架构初始化基线；审核入口见 [REVIEW_GUIDE](REVIEW_GUIDE.md)。
-2. Python 最低版本是否定为 3.10+ 待确认。
-3. “扫描常见位置”的便携版候选目录清单待确认。
-4. 是否允许合并轻量化高保真与 Demo 审核门待确认；当前默认保留独立门。
-5. merge 方式和合并后分支清理策略待确认；确认前不得 merge PR 或删除分支。
-6. 版本与 release 控制基线仍为 D-0006 proposed。
-7. 是否引入 CI 尚未决定；当前没有 CI 配置证据。
-8. `stride-ground <yjpcrseukw@outlook.com>`（GitHub 平台侧身份）是否加入 `governance/identity-roster.jsonl` 待确认：短分支 + PR 流程下 web merge 会持续产生该作者的提交，不入 roster 则每次含此类提交的 push 都会命中名单门需人工确认；上游 agents-md-authoring 的 roster 先例是纳入平台侧身份并注明 context。
-9. 上游模板问题已报 issue <https://github.com/ai-project-hub-sg/agents-md-authoring/issues/71>；待上游模板 v2 迭代完成后按终态对齐本仓临时方案（D-0008）。
+1. “扫描常见位置”的便携版候选目录清单待确认。
+2. merge 方式和合并后分支清理策略待确认；确认前不得 merge PR 或删除分支。
+3. 版本与 release 控制基线仍为 D-0006 proposed。
+4. 是否引入 CI 尚未决定；当前没有 CI 配置证据。
+5. 上游模板问题已报 issue <https://github.com/ai-project-hub-sg/agents-md-authoring/issues/71>；待上游模板 v2 迭代完成后按终态对齐本仓临时方案（D-0008）。
 
 ## 不适用项
 

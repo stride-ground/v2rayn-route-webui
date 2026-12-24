@@ -95,3 +95,4 @@
 |---|---|---|
 | 2026-12-24 | 初始记录 author、AI 署名、短分支 + PR 与 SSH-first 政策 | 用户初始化问答与 [DECISIONS](DECISIONS.md) D-0003、D-0004 |
 | 2026-12-24 | opt-in author-drift-guard contract v2 配置模式：新增 `author-drift-guard.json` 与 `governance/identity-roster.jsonl`，安装 pre-push hook，AGENTS.md 约束区身份行移除裸邮箱 | 用户当次指令（上游模板 v2 迭代完成前的临时方案）；[DECISIONS](DECISIONS.md) D-0008 |
+| 2026-12-24 | roster 纳入 `stride-ground <yjpcrseukw@outlook.com>`（GitHub 平台侧身份，context 注明不作为本地提交身份） | 用户当次明确指令；[DECISIONS](DECISIONS.md) D-0009 |
