@@ -85,7 +85,7 @@
 |---|---|---|---|
 | Git transport / SSH alias | SSH-first；使用 `github-sig-yjp` | `check_git_policy.py --repo-root . --require-local-identity` 通过，alias 可解析到 `github.com` | 2026-12-24 |
 | HTTP(S) Git remote 例外 | 无默认允许；例外需逐仓库记录 | 无已批准例外 | 2026-12-24 |
-| 默认分支保护 | 政策要求禁止直接 push `main` | 远端保护配置未核验，不得声称已配置 | 2026-12-24 |
+| 默认分支保护 | 政策要求禁止直接 push `main` | 2026-12-24 经 API 核验已配置：要求 PR 合入（0 审批人）、enforce_admins、禁 force-push、禁删除分支、无 required checks（无 CI）。此行为带时间的历史核验记录，不代表实时状态，涉保护操作前须现场复核 | 2026-12-24 |
 | required checks | 待实现后确定 | 无 CI 配置证据 | 2026-12-24 |
 | secrets/deploy keys | 不得写入仓库；需要时单独授权 | 未配置证据 | 2026-12-24 |
 
@@ -96,3 +96,4 @@
 | 2026-12-24 | 初始记录 author、AI 署名、短分支 + PR 与 SSH-first 政策 | 用户初始化问答与 [DECISIONS](DECISIONS.md) D-0003、D-0004 |
 | 2026-12-24 | opt-in author-drift-guard contract v2 配置模式：新增 `author-drift-guard.json` 与 `governance/identity-roster.jsonl`，安装 pre-push hook，AGENTS.md 约束区身份行移除裸邮箱 | 用户当次指令（上游模板 v2 迭代完成前的临时方案）；[DECISIONS](DECISIONS.md) D-0008 |
 | 2026-12-24 | roster 纳入 `stride-ground <yjpcrseukw@outlook.com>`（GitHub 平台侧身份，context 注明不作为本地提交身份） | 用户当次明确指令；[DECISIONS](DECISIONS.md) D-0009 |
+| 2026-12-24 | 配置 main 分支保护：要求 PR 合入（0 审批人）、enforce_admins、禁 force-push、禁删除；`~/.github-ops-aliases` 补全 `stride-ground` 账号凭据映射（本机配置，不入库） | 用户当次明确授权（严格 PR 流方案）；API 核验证据见上文「远端配置核对」 |
