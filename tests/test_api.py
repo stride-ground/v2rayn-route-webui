@@ -33,6 +33,8 @@ def call(url, method, body=None):
             payload = json.loads(e.read().decode("utf-8"))
         except Exception:
             payload = {}
+        finally:
+            e.close()
         return e.code, payload
 
 
